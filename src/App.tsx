@@ -42,15 +42,22 @@ export default function App() {
       localStorage.removeItem('hv_cached_views');
     } catch {}
 
+    let isTracked = false;
+
+    // Gọi GET /api/views song song ngay lập tức để hiển thị số view từ DB nhanh nhất (1 roundtrip)
+    void fetchViews().then((latestViews) => {
+      if (!isTracked && latestViews && Object.keys(latestViews).length > 0) {
+        updateViews(latestViews);
+      }
+    });
+
+    // Đồng thời chạy xác thực thiết bị và ghi nhận +1 view nếu hôm nay chưa tính
     void trackTargetView('page').then((updated) => {
+      isTracked = true;
       if (updated) {
         updateViews(updated);
       } else {
-        // Fallback nạp views hiện tại nếu trackTargetView không trả về
-        void fetchViews().then((latestViews) => {
-          if (latestViews) updateViews(latestViews);
-          else setLoadingViews(false);
-        });
+        setLoadingViews(false);
       }
     });
   }, []);

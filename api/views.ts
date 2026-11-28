@@ -275,13 +275,15 @@ export default async function handler(req: any, res: any) {
         return;
       }
 
-      // 1. Người đầu tiên trong ngày vào: AWAIT dọn dẹp sạch toàn bộ log ngày hôm trước trước khi tiếp tục
-      await cleanupOldLogs(today);
-
-      // 2. Định danh thiết bị: Dùng clientId duy nhất của máy (dù đổi Wi-Fi sang 4G hay VPN vẫn là 1 máy)
+      // Định danh thiết bị: Dùng clientId duy nhất của máy (dù đổi Wi-Fi sang 4G hay VPN vẫn là 1 máy)
       const safeKey = clientId.replace(/[^a-zA-Z0-9]/g, '_');
       const logDocId = `${today}_${safeKey}_${targetId}`;
-      const exists = await checkLogExists(logDocId);
+
+      // Chạy song song kiểm tra log hôm nay và dọn log ngày cũ (nếu chưa dọn trong ngày)
+      const [exists] = await Promise.all([
+        checkLogExists(logDocId),
+        cleanupOldLogs(today),
+      ]);
 
       if (!exists) {
         // Lưu log và tăng view đồng thời (song song) để giảm thời gian phản hồi API
