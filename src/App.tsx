@@ -3,7 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import FooterBackground from './FooterBackground';
 import BrandLogo from './BrandLogo';
-import { socialNetworks, allSocialNetworks, myWebsites, featuredWebsites, type SocialItem } from './socialData';
+import { socialNetworks, allSocialNetworks, myWebsites, otherProjects, featuredWebsites, type SocialItem } from './socialData';
 import {
   FacebookIcon,
   InstagramIcon,
@@ -20,31 +20,15 @@ import { fetchViews, trackTargetView } from './viewTracker';
 
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<'all' | 'social' | 'website'>('all');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'social' | 'website' | 'other'>('all');
 
-  // Quản lý số lượt xem: Nạp tức thì từ cache localStorage để hiển thị ngay trong 0ms
-  const [views, setViews] = useState<Record<string, number>>(() => {
-    try {
-      const cached = localStorage.getItem('hv_cached_views');
-      if (cached) return JSON.parse(cached);
-    } catch {}
-    return {};
-  });
-
-  const [loadingViews, setLoadingViews] = useState<boolean>(() => {
-    try {
-      const cached = localStorage.getItem('hv_cached_views');
-      if (cached && Object.keys(JSON.parse(cached)).length > 0) return false;
-    } catch {}
-    return true;
-  });
+  // Quản lý số lượt xem: 100% lấy trực tiếp từ API, hiển thị skeleton loading trong lúc chờ
+  const [views, setViews] = useState<Record<string, number>>({});
+  const [loadingViews, setLoadingViews] = useState<boolean>(true);
 
   const updateViews = (latest: Record<string, number>) => {
     setViews(latest);
     setLoadingViews(false);
-    try {
-      localStorage.setItem('hv_cached_views', JSON.stringify(latest));
-    } catch {}
   };
 
   const initialFetched = useRef(false);
@@ -53,6 +37,10 @@ export default function App() {
   useEffect(() => {
     if (initialFetched.current) return;
     initialFetched.current = true;
+
+    try {
+      localStorage.removeItem('hv_cached_views');
+    } catch {}
 
     void trackTargetView('page').then((updated) => {
       if (updated) {
@@ -500,7 +488,7 @@ export default function App() {
               </span>
             </div>
 
-            {/* Category Filter Tabs: Tất cả -> Mạng xã hội -> Dự án Website */}
+            {/* Category Filter Tabs: Tất cả -> Mạng xã hội -> Dự án Website -> Khác */}
             <div className="category-tabs" role="tablist" aria-label="Bộ lọc danh mục">
               <button
                 type="button"
@@ -509,7 +497,7 @@ export default function App() {
                 className={`category-tab ${activeCategory === 'all' ? 'active' : ''}`}
                 onClick={() => setActiveCategory('all')}
               >
-                Tất cả ({allSocialNetworks.length + myWebsites.length})
+                Tất cả ({allSocialNetworks.length + myWebsites.length + otherProjects.length})
               </button>
               <button
                 type="button"
@@ -528,6 +516,15 @@ export default function App() {
                 onClick={() => setActiveCategory('website')}
               >
                 Dự án Website ({myWebsites.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === 'other'}
+                className={`category-tab ${activeCategory === 'other' ? 'active' : ''}`}
+                onClick={() => setActiveCategory('other')}
+              >
+                Khác ({otherProjects.length})
               </button>
             </div>
           </div>
@@ -608,7 +605,49 @@ export default function App() {
             </div>
           )}
 
-          {/* Tab Tất cả: Hiển thị cả Mạng xã hội và Website Dự án */}
+          {/* Các dự án khác (Extension, Userscript, Colab...) */}
+          {activeCategory === 'other' && (
+            <div className="visual-grid">
+              {otherProjects.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="visual-card"
+                  onClick={() => incrementView(item.id)}
+                  title={`Truy cập ${item.name}`}
+                >
+                  {item.previewImage && (
+                    <img
+                      src={item.previewImage}
+                      alt={item.name}
+                      className="visual-card-bg"
+                      loading="lazy"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLElement).style.display = 'none';
+                      }}
+                    />
+                  )}
+                  <div className="visual-card-scrim" />
+                  <div className="visual-card-top">
+                    <div className="visual-badge-logo">
+                      <img src={item.icon} alt={item.name} />
+                    </div>
+                    <div className="view-count-badge visual-view-badge" title="Lượt xem">
+                      <EyeIcon />
+                      <span>{renderViewCount(item.id)}</span>
+                    </div>
+                  </div>
+                  <div className="visual-card-bottom">
+                    <span className="visual-card-name">{item.name}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Tab Tất cả: Hiển thị cả Mạng xã hội, Website Dự án và Khác */}
           {activeCategory === 'all' && (
             <div style={{ width: '100%' }}>
               <div className="section-subheading">
@@ -665,6 +704,51 @@ export default function App() {
                         alt={item.name}
                         className="visual-card-bg"
                         loading="lazy"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = 'none';
+                        }}
+                      />
+                    )}
+                    <div className="visual-card-scrim" />
+                    <div className="visual-card-top">
+                      <div className="visual-badge-logo">
+                        <img src={item.icon} alt={item.name} />
+                      </div>
+                      <div className="view-count-badge visual-view-badge" title="Lượt xem">
+                        <EyeIcon />
+                        <span>{renderViewCount(item.id)}</span>
+                      </div>
+                    </div>
+                    <div className="visual-card-bottom">
+                      <span className="visual-card-name">{item.name}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              <div className="section-subheading" style={{ marginTop: '4rem' }}>
+                Khác ({otherProjects.length})
+              </div>
+              <div className="visual-grid">
+                {otherProjects.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="visual-card"
+                    onClick={() => incrementView(item.id)}
+                    title={`Truy cập ${item.name}`}
+                  >
+                    {item.previewImage && (
+                      <img
+                        src={item.previewImage}
+                        alt={item.name}
+                        className="visual-card-bg"
+                        loading="lazy"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = 'none';
+                        }}
                       />
                     )}
                     <div className="visual-card-scrim" />

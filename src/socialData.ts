@@ -8,7 +8,7 @@ export interface SocialItem {
   icon?: string;
   iconType?: 'facebook' | 'instagram' | 'tiktok' | 'telegram' | 'steam' | 'zalo' | 'discord' | 'locket' | 'bump' | 'web' | 'trending' | 'heart' | 'code';
   previewImage?: string;
-  category?: 'website' | 'social';
+  category?: 'website' | 'social' | 'other';
 }
 
 // 4 Mạng xã hội hiển thị ở Footer Trang 1 (cân xứng với 4 website bên phải)
@@ -178,6 +178,16 @@ export const myWebsites: SocialItem[] = [
     category: 'website',
   },
   {
+    id: 'block-ads',
+    name: 'Block Ads',
+    handle: 'blockads.huyvu2512.io.vn',
+    url: 'https://blockads.huyvu2512.io.vn/',
+    tag: 'Truy cập',
+    icon: 'https://blockads.huyvu2512.io.vn/assets/logo.png',
+    previewImage: 'https://blockads.huyvu2512.io.vn/assets/preview.png',
+    category: 'website',
+  },
+  {
     id: 'top-trending',
     name: 'Top Trending',
     handle: 'trending.huyvu2512.io.vn',
@@ -197,6 +207,10 @@ export const myWebsites: SocialItem[] = [
     previewImage: 'https://cookie.huyvu2512.io.vn/assets/preview.png',
     category: 'website',
   },
+];
+
+// Danh sách các dự án khác (Extension, Userscript, Notebook...) hiển thị ở tab "Khác"
+export const otherProjects: SocialItem[] = [
   {
     id: 'youtube-customizer',
     name: 'YouTube Customizer',
@@ -205,7 +219,7 @@ export const myWebsites: SocialItem[] = [
     tag: 'Truy cập',
     icon: '/icons/youtubecustomizer.webp',
     previewImage: 'https://raw.githubusercontent.com/huyvu2512/youtube-customizer/main/assets/preview.png',
-    category: 'website',
+    category: 'other',
   },
   {
     id: 'colab-drive',
@@ -215,7 +229,7 @@ export const myWebsites: SocialItem[] = [
     tag: 'Truy cập',
     icon: 'https://colab.research.google.com/img/colab_favicon_256px.png',
     previewImage: 'https://raw.githubusercontent.com/huyvu2512/colab-drive/main/assets/preview.png',
-    category: 'website',
+    category: 'other',
   },
 ];
 
