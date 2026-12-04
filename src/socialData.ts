@@ -207,6 +207,16 @@ export const myWebsites: SocialItem[] = [
     previewImage: 'https://cookie.huyvu2512.io.vn/assets/preview.png',
     category: 'website',
   },
+  {
+    id: 'numpad2arrow',
+    name: 'Numpad Arrow',
+    handle: 'numpad.huyvu2512.io.vn',
+    url: 'https://numpad.huyvu2512.io.vn/',
+    tag: 'Truy cập',
+    icon: 'https://numpad.huyvu2512.io.vn/logo.png',
+    previewImage: 'https://numpad.huyvu2512.io.vn/preview.png',
+    category: 'website',
+  },
 ];
 
 // Danh sách các dự án khác (Extension, Userscript, Notebook...) hiển thị ở tab "Khác"
