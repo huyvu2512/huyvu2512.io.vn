@@ -184,7 +184,7 @@ export const myWebsites: SocialItem[] = [
     url: 'https://youtube.huyvu2512.io.vn/',
     tag: 'Truy cập',
     icon: 'https://youtube.huyvu2512.io.vn/icon-512.png',
-    previewImage: 'https://youtube.huyvu2512.io.vn/og-image.png',
+    previewImage: 'https://youtube.huyvu2512.io.vn/assets/preview.png',
     category: 'website',
   },
   {
