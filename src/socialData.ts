@@ -178,13 +178,13 @@ export const myWebsites: SocialItem[] = [
     category: 'website',
   },
   {
-    id: 'block-ads',
-    name: 'Block Ads',
-    handle: 'blockads.huyvu2512.io.vn',
-    url: 'https://blockads.huyvu2512.io.vn/',
+    id: 'youtube-customizer',
+    name: 'YouTube Customizer',
+    handle: 'youtube.huyvu2512.io.vn',
+    url: 'https://youtube.huyvu2512.io.vn/',
     tag: 'Truy cập',
-    icon: 'https://blockads.huyvu2512.io.vn/assets/logo.png',
-    previewImage: 'https://blockads.huyvu2512.io.vn/assets/preview.png',
+    icon: 'https://youtube.huyvu2512.io.vn/icon-512.png',
+    previewImage: 'https://youtube.huyvu2512.io.vn/og-image.png',
     category: 'website',
   },
   {
@@ -208,6 +208,16 @@ export const myWebsites: SocialItem[] = [
     category: 'website',
   },
   {
+    id: 'block-ads',
+    name: 'Block Ads',
+    handle: 'blockads.huyvu2512.io.vn',
+    url: 'https://blockads.huyvu2512.io.vn/',
+    tag: 'Truy cập',
+    icon: 'https://blockads.huyvu2512.io.vn/assets/logo.png',
+    previewImage: 'https://blockads.huyvu2512.io.vn/assets/preview.png',
+    category: 'website',
+  },
+  {
     id: 'numpad2arrow',
     name: 'Numpad Arrow',
     handle: 'numpad.huyvu2512.io.vn',
@@ -222,16 +232,6 @@ export const myWebsites: SocialItem[] = [
 // Danh sách các dự án khác (Extension, Userscript, Notebook...) hiển thị ở tab "Khác"
 export const otherProjects: SocialItem[] = [
   {
-    id: 'youtube-customizer',
-    name: 'YouTube Customizer',
-    handle: 'github.com/huyvu2512/youtube-customizer',
-    url: 'https://github.com/huyvu2512/youtube-customizer',
-    tag: 'Truy cập',
-    icon: '/icons/youtubecustomizer.webp',
-    previewImage: 'https://raw.githubusercontent.com/huyvu2512/youtube-customizer/main/assets/preview.png',
-    category: 'other',
-  },
-  {
     id: 'colab-drive',
     name: 'Colab Drive',
     handle: 'colab.research.google.com',
@@ -239,6 +239,16 @@ export const otherProjects: SocialItem[] = [
     tag: 'Truy cập',
     icon: 'https://colab.research.google.com/img/colab_favicon_256px.png',
     previewImage: 'https://raw.githubusercontent.com/huyvu2512/colab-drive/main/assets/preview.png',
+    category: 'other',
+  },
+  {
+    id: 'tccn-fco',
+    name: 'TCCN FCO',
+    handle: 'github.com/huyvu2512/tccn-fco',
+    url: 'https://github.com/huyvu2512/tccn-fco',
+    tag: 'Truy cập',
+    icon: 'https://raw.githubusercontent.com/huyvu2512/tccn-fco/main/assets/logo.png',
+    previewImage: 'https://raw.githubusercontent.com/huyvu2512/tccn-fco/main/assets/preview.png',
     category: 'other',
   },
 ];
